@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Simulated plant, virtual sensors, controller model, scenario runner. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Use a simplified synthetic flight model in an offline simulator only; validate numerical integration and bounded simulated responses; no real vehicle integration or safety certification.
+
+### Executable acceptance workload
+Replay fixed synthetic trajectories and disturbances, compare numeric model and report divergence or out-of-envelope state.
+
+### Formal obligations
+Finite simulated state and bounded response within documented assumptions. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Simulation steps/sec, trajectory error and memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
